@@ -1,6 +1,12 @@
 name: Generate Roblox Story Short
 
 on:
+  # One-time first-run trigger: this workflow runs when its own configuration is updated.
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/generate-roblox-short.yml"
   # Daily automated generation (branch defaults: threejs engine, novel
   # stories, uploads OFF). GitHub only fires schedules from the default
   # branch — this cron activates after the branch is merged to main.
@@ -83,7 +89,7 @@ jobs:
       PYTHONUNBUFFERED: "1"
       TOPIC: ${{ inputs.topic || 'random' }}
       MODE: ${{ inputs.mode || 'preview' }}
-      DURATION: ${{ inputs.duration || '60' }}
+      DURATION: ${{ inputs.duration || '30' }}
       SEED: ${{ inputs.seed }}
       GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
       GROQ_MODEL: ${{ vars.GROQ_MODEL || 'llama-3.3-70b-versatile' }}
@@ -94,7 +100,7 @@ jobs:
       STORY_NOVEL: "true"
       VOICE_PITCH_SEMITONES: "1.5"
       PREVIEW_SECONDS: ${{ inputs.preview_seconds || '0' }}
-      ENGINE: ${{ inputs.engine || 'threejs' }}
+      ENGINE: ${{ inputs.engine || 'blender' }}
       CLIENT_ID: ${{ secrets.CLIENT_ID }}
       CLIENT_SECRET: ${{ secrets.CLIENT_SECRET }}
       REFRESH_TOKEN: ${{ secrets.REFRESH_TOKEN }}
