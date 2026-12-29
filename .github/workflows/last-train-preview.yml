@@ -2,6 +2,11 @@ name: LAST TRAIN WITH CROWN — 8s visual blockout
 
 on:
   workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'last_train_preview/**'
+      - '.github/workflows/last-train-preview.yml'
   push:
     branches: [main]
     paths:
