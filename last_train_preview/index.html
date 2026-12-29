@@ -131,8 +131,8 @@ function renderAt(t){
  body.rotation.z=.012*Math.sin(t*.9);
  ren.rotation.y=-.08+.018*Math.sin(t*.55);
  // Phone remains naturally held to his ear; the free arm makes one restrained conversational gesture.
- rightShoulder.rotation.z=-.05+.025*Math.sin(t*.8);
- rightElbow.rotation.z=-2.55+.035*Math.sin(t*1.1);
+ rightShoulder.rotation.z=-1.65+.015*Math.sin(t*.8);
+ rightElbow.rotation.z=-.90+.025*Math.sin(t*1.1);
  leftShoulder.rotation.z=.10+.17*Math.sin(t*1.35)*smooth(.8,1.6,t)*(1-smooth(5.5,6.5,t));
  leftElbow.rotation.z=-.08+.10*Math.sin(t*1.35+.5)*smooth(.8,1.6,t)*(1-smooth(5.5,6.5,t));
  // Head and eyes react subtly: listen, glance toward the passing train, then refocus on the call.
