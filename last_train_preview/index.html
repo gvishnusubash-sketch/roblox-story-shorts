@@ -81,12 +81,12 @@ for(const x of [-.19,.19]){
  const browPart=box(head,.19,.045,.04,x,.51,.365,brow);brows.push(browPart);
 }
 const mouth=box(head,.17,.025,.025,0,.16,.367,mouthMat);
-const leftShoulder=new THREE.Group();leftShoulder.position.set(-.64,2.13,0);body.add(leftShoulder);
+const leftShoulder=new THREE.Group();leftShoulder.position.set(-.64,2.13,.22);body.add(leftShoulder);
 box(leftShoulder,.32,.62,.36,0,-.31,0,shirt);
 const leftElbow=new THREE.Group();leftElbow.position.set(0,-.61,0);leftShoulder.add(leftElbow);
 box(leftElbow,.29,.58,.34,0,-.29,0,shirt);
 box(leftElbow,.25,.20,.30,0,-.62,.025,skin);
-const rightShoulder=new THREE.Group();rightShoulder.position.set(.64,2.13,0);body.add(rightShoulder);
+const rightShoulder=new THREE.Group();rightShoulder.position.set(.64,2.13,.42);body.add(rightShoulder);
 box(rightShoulder,.32,.62,.36,0,-.31,0,shirt);
 const rightElbow=new THREE.Group();rightElbow.position.set(0,-.60,0);rightShoulder.add(rightElbow);
 box(rightElbow,.29,.58,.34,0,-.29,0,shirt);
