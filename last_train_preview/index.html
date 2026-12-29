@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=720,height=1280,initial-scale=1">
+<title>LAST TRAIN WITH CROWN — Ren phone-call blockout</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>
+html,body{margin:0;padding:0;background:#090d16;overflow:hidden}
+#root{position:relative;width:720px;height:1280px;overflow:hidden;background:linear-gradient(#101b2a,#090d16)}
+#gl{position:absolute;inset:0}
+#gl canvas{display:block;width:100%;height:100%}
+#title{position:absolute;top:76px;left:40px;right:40px;text-align:center;color:#e8edf5;font:700 28px Arial,sans-serif;letter-spacing:5px;opacity:.0}
+#status{position:absolute;bottom:84px;left:40px;right:40px;text-align:center;color:#9caec4;font:400 18px Arial,sans-serif;letter-spacing:2px;opacity:0}
+</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="8" data-width="720" data-height="1280" data-fps="30">
+  <div id="gl" data-start="0" data-duration="8" data-track-index="0"></div>
+  <div id="title" data-start="0" data-duration="8" data-track-index="2">LAST TRAIN WITH CROWN</div>
+  <div id="status" data-start="0" data-duration="8" data-track-index="2">REN — PHONE CALL / VISUAL BLOCKOUT</div>
+</div>
+<script type="module">
+import * as THREE from "three";
+const holder=document.getElementById("gl");
+const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(1);renderer.setSize(720,1280,false);
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;
+holder.appendChild(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x0b1422);scene.fog=new THREE.Fog(0x0b1422,9,23);
+const camera=new THREE.PerspectiveCamera(38,720/1280,.1,100);
+camera.position.set(0,2.9,10);camera.lookAt(0,1.7,0);
+scene.add(new THREE.HemisphereLight(0x9bb9e5,0x14101b,1.1));
+const key=new THREE.DirectionalLight(0xffd9b0,2.2);key.position.set(-4,7,5);key.castShadow=true;scene.add(key);
+const rim=new THREE.PointLight(0x477fbd,24,14);rim.position.set(3,3,-2);scene.add(rim);
+const fill=new THREE.PointLight(0xd88d65,9,10);fill.position.set(-3,2,2);scene.add(fill);
+const mat=(c,r=.82,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+function cube(parent,w,h,d,x,y,z,material){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
+const ground=cube(scene,30,.2,30,0,-.12,0,mat(0x151b26));ground.receiveShadow=true;
+// Minimal neutral set: deliberately no location-specific props until the approved reference is supplied.
+const backdrop=cube(scene,12,7,.25,0,3.3,-4.4,mat(0x111c2b));
+for(let i=0;i<5;i++){const glow=new THREE.Mesh(new THREE.PlaneGeometry(1.1,3.8),new THREE.MeshBasicMaterial({color:0x1d3853,transparent:true,opacity:.17}));glow.position.set(-4+i*2,2.6,-4.24);scene.add(glow)}
+const ren=new THREE.Group();scene.add(ren);
+const skin=mat(0xc98f69),hair=mat(0x171820),shirt=mat(0x202b3b),pants=mat(0x182333),shoe=mat(0x090d14),phoneMat=mat(0x11151d,.25,.2);
+function limb(parent,x,y,z,w,h,d,material){const pivot=new THREE.Group();pivot.position.set(x,y,z);parent.add(pivot);cube(pivot,w,h,d,0,-h/2,0,material);return pivot}
+const legL=limb(ren,-.22,1.02,0,.34,1,.36,pants),legR=limb(ren,.22,1.02,0,.34,1,.36,pants);
+cube(legL,.38,.16,.5,0,-.94,.06,shoe);cube(legR,.38,.16,.5,0,-.94,.06,shoe);
+cube(ren,1.02,1.05,.48,0,1.56,0,shirt);
+const armL=limb(ren,-.67,2.03,0,.3,.94,.32,skin),armR=limb(ren,.67,2.03,0,.3,.94,.32,skin);
+const head=new THREE.Group();head.position.set(0,2.15,0);ren.add(head);
+cube(head,.72,.68,.62,0,.32,0,skin);
+cube(head,.78,.2,.68,0,.7,0,hair);cube(head,.78,.5,.17,0,.42,-.26,hair);cube(head,.74,.17,.16,0,.57,.31,hair);
+// Simplified facial features, neutral expression blockout.
+for(const x of [-.17,.17])cube(head,.055,.075,.025,x,.36,.322,mat(0x151820));
+cube(head,.19,.035,.025,0,.15,.325,mat(0x51352f));
+// Phone is held to the right ear; its screen remains dark to avoid invented UI.
+const phone=cube(armR,.16,.29,.055,0,-.18,.22,phoneMat);phone.rotation.z=-.08;
+ren.position.set(0,0,0);ren.rotation.y=-.06;
+const state={t:0};
+function renderAt(t){
+ const p=THREE.MathUtils.clamp(t/8,0,1);
+ camera.position.set(.1+(.28*p),2.75+.08*Math.sin(p*Math.PI),10.2-.65*p);
+ camera.lookAt(0,1.75,0);
+ ren.position.y=.018*Math.sin(t*2.1);
+ head.rotation.z=.025*Math.sin(t*1.3);
+ armR.rotation.x=-.12+.025*Math.sin(t*1.7);
+ armR.rotation.z=-.08;
+ armL.rotation.x=.02*Math.sin(t*1.1);
+ ren.rotation.y=-.06+.018*Math.sin(t*.8);
+ renderer.render(scene,camera);
+}
+window.__timelines=window.__timelines||{};
+const tl=gsap.timeline({paused:true,onUpdate:()=>renderAt(state.t)});
+tl.to(state,{t:8,duration:8,ease:"none"},0);
+tl.fromTo("#title",{opacity:0,y:12},{opacity:.85,y:0,duration:1.1,ease:"power2.out"},.3);
+tl.fromTo("#status",{opacity:0},{opacity:.72,duration:.8},1.0);
+window.__timelines.main=tl;renderAt(0);
+</script>
+</div>
+</body>
+</html>
