@@ -2,89 +2,121 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=720,height=1280,initial-scale=1">
-<title>LAST TRAIN WITH CROWN — Ren phone-call blockout</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>LAST TRAIN WITH CROWN — Railway Station Opening</title>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
 <style>
-html,body{margin:0;padding:0;background:#090d16;overflow:hidden}
-#root{position:relative;width:720px;height:1280px;overflow:hidden;background:linear-gradient(#101b2a,#090d16)}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#07101c}
+#root{position:relative;width:720px;height:1280px;overflow:hidden;background:#07101c}
 #gl{position:absolute;inset:0}
 #gl canvas{display:block;width:100%;height:100%}
-#title{position:absolute;top:76px;left:40px;right:40px;text-align:center;color:#e8edf5;font:700 28px Arial,sans-serif;letter-spacing:5px;opacity:.0}
-#status{position:absolute;bottom:84px;left:40px;right:40px;text-align:center;color:#9caec4;font:400 18px Arial,sans-serif;letter-spacing:2px;opacity:0}
+#grain{position:absolute;inset:0;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E")}
+#vignette{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(2,7,14,.42),transparent 25%,transparent 75%,rgba(2,7,14,.48)),linear-gradient(0deg,rgba(2,7,14,.5),transparent 30%,rgba(2,7,14,.24))}
 </style>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
 </head>
 <body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="8" data-width="720" data-height="1280" data-fps="30">
-  <div id="gl" data-start="0" data-duration="8" data-track-index="0"></div>
-  <div id="title" data-start="0" data-duration="8" data-track-index="2">LAST TRAIN WITH CROWN</div>
-  <div id="status" data-start="0" data-duration="8" data-track-index="2">REN — PHONE CALL / VISUAL BLOCKOUT</div>
-</div>
+<div id="gl" data-start="0" data-duration="8" data-track-index="0"></div><div id="grain"></div><div id="vignette"></div>
 <script type="module">
 import * as THREE from "three";
-const holder=document.getElementById("gl");
+const W=720,H=1280,holder=document.getElementById("gl");
 const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
-renderer.setPixelRatio(1);renderer.setSize(720,1280,false);
-renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;
-holder.appendChild(renderer.domElement);
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x0b1422);scene.fog=new THREE.Fog(0x0b1422,9,23);
-const camera=new THREE.PerspectiveCamera(38,720/1280,.1,100);
-camera.position.set(0,2.9,10);camera.lookAt(0,1.7,0);
-scene.add(new THREE.HemisphereLight(0x9bb9e5,0x14101b,1.1));
-const key=new THREE.DirectionalLight(0xffd9b0,2.2);key.position.set(-4,7,5);key.castShadow=true;scene.add(key);
-const rim=new THREE.PointLight(0x477fbd,24,14);rim.position.set(3,3,-2);scene.add(rim);
-const fill=new THREE.PointLight(0xd88d65,9,10);fill.position.set(-3,2,2);scene.add(fill);
+renderer.setPixelRatio(1);renderer.setSize(W,H,false);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;holder.appendChild(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x091522);scene.fog=new THREE.Fog(0x091522,13,38);
+const camera=new THREE.PerspectiveCamera(36,W/H,.1,100);camera.position.set(0,4.1,15);camera.lookAt(0,2.2,-1);
+scene.add(new THREE.HemisphereLight(0x9bbde0,0x17111a,1.35));
+const moon=new THREE.DirectionalLight(0x8caed6,1.55);moon.position.set(-5,9,6);moon.castShadow=true;scene.add(moon);
+const warm=new THREE.PointLight(0xffb66f,34,18);warm.position.set(1,5,3);scene.add(warm);
+const farLight=new THREE.PointLight(0x4e83b8,28,22);farLight.position.set(-5,4,-7);scene.add(farLight);
+const trainGlow=new THREE.PointLight(0xffd39a,0,18);trainGlow.position.set(0,2.2,-2.5);scene.add(trainGlow);
 const mat=(c,r=.82,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
-function cube(parent,w,h,d,x,y,z,material){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
-const ground=cube(scene,30,.2,30,0,-.12,0,mat(0x151b26));ground.receiveShadow=true;
-// Minimal neutral set: deliberately no location-specific props until the approved reference is supplied.
-const backdrop=cube(scene,12,7,.25,0,3.3,-4.4,mat(0x111c2b));
-for(let i=0;i<5;i++){const glow=new THREE.Mesh(new THREE.PlaneGeometry(1.1,3.8),new THREE.MeshBasicMaterial({color:0x1d3853,transparent:true,opacity:.17}));glow.position.set(-4+i*2,2.6,-4.24);scene.add(glow)}
-const ren=new THREE.Group();scene.add(ren);
-const skin=mat(0xc98f69),hair=mat(0x171820),shirt=mat(0x202b3b),pants=mat(0x182333),shoe=mat(0x090d14),phoneMat=mat(0x11151d,.25,.2);
-function limb(parent,x,y,z,w,h,d,material){const pivot=new THREE.Group();pivot.position.set(x,y,z);parent.add(pivot);cube(pivot,w,h,d,0,-h/2,0,material);return pivot}
-const legL=limb(ren,-.22,1.02,0,.34,1,.36,pants),legR=limb(ren,.22,1.02,0,.34,1,.36,pants);
-cube(legL,.38,.16,.5,0,-.94,.06,shoe);cube(legR,.38,.16,.5,0,-.94,.06,shoe);
-cube(ren,1.02,1.05,.48,0,1.56,0,shirt);
-const armL=limb(ren,-.67,2.03,0,.3,.94,.32,skin),armR=limb(ren,.67,2.03,0,.3,.94,.32,skin);
-const head=new THREE.Group();head.position.set(0,2.15,0);ren.add(head);
-cube(head,.72,.68,.62,0,.32,0,skin);
-cube(head,.78,.2,.68,0,.7,0,hair);cube(head,.78,.5,.17,0,.42,-.26,hair);cube(head,.74,.17,.16,0,.57,.31,hair);
-// Simplified facial features, neutral expression blockout.
-for(const x of [-.17,.17])cube(head,.055,.075,.025,x,.36,.322,mat(0x151820));
-cube(head,.19,.035,.025,0,.15,.325,mat(0x51352f));
-// Phone is held to the right ear; its screen remains dark to avoid invented UI.
-const phone=cube(armR,.16,.29,.055,0,-.18,.22,phoneMat);phone.rotation.z=-.08;
-ren.position.set(0,0,0);ren.rotation.y=-.06;
+const concrete=mat(0x343943),edgeMat=mat(0xb9a78d),steel=mat(0x242d38,.45,.65),roofMat=mat(0x182635),pillarMat=mat(0x35404b),signMat=mat(0x0b2637,.5),yellow=mat(0xd9ad57),dark=mat(0x111923),skin=mat(0xc78c68),hair=mat(0x171a22),shirt=mat(0x26374a),pants=mat(0x202a37),shoe=mat(0x0c1118),phoneMat=mat(0x10151d,.25,.25);
+function box(parent,w,h,d,x,y,z,material){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
+function cyl(parent,r1,r2,h,x,y,z,material,segments=16){const o=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,segments),material);o.position.set(x,y,z);o.castShadow=true;parent.add(o);return o}
+function line(parent,a,b,r,material){const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),d=B.clone().sub(A);const o=new THREE.Mesh(new THREE.CylinderGeometry(r,r,d.length(),8),material);o.position.copy(A.add(B).multiplyScalar(.5));o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());parent.add(o);return o}
+function textTexture(label,fg="#f2dfbd",bg="#102b3a"){const c=document.createElement("canvas");c.width=1024;c.height=256;const x=c.getContext("2d");x.fillStyle=bg;x.fillRect(0,0,c.width,c.height);x.strokeStyle="#c9a66a";x.lineWidth=10;x.strokeRect(9,9,1006,238);x.fillStyle=fg;x.font="bold 100px Arial";x.textAlign="center";x.textBaseline="middle";x.fillText(label,512,128);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return new THREE.MeshBasicMaterial({map:t})}
+// Platform and track bed
+box(scene,32,.35,12,0,-.2,1,concrete);box(scene,32,.1,.34,0,.025,-3.9,edgeMat);
+box(scene,32,.08,5,0,-.39,-6.4,mat(0x171e27));
+for(let i=0;i<34;i++){box(scene,.22,.13,4.4,-15.5+i*.94,-.28,-6.35,mat(0x393c40))}
+for(const z of [-7.45,-5.15]){const rail=box(scene,32,.16,.16,0,-.16,z,steel);rail.position.y=-.13}
+// Station roof and steel supports
+box(scene,32,.28,11,0,8,-1.2,roofMat);
+for(let x=-14;x<=14;x+=4){box(scene,.32,7.9,.34,x,3.9,-2.3,pillarMat);box(scene,.65,.22,.65,x,7.75,-2.3,steel);line(scene,[x,7.5,-2.3],[x,8.8,-6.1],.075,steel)}
+for(let x=-14;x<=14;x+=4){line(scene,[x,8,-1.2],[x+2,8,-6.5],.055,steel)}
+// Distant station wall, windows and platform lamps
+box(scene,32,5,.35,0,2.8,-10,mat(0x172431));
+for(let x=-13;x<=13;x+=3.2){box(scene,1.6,2.3,.12,x,3.5,-9.78,mat(0x23394a,.4,.15));box(scene,1.35,2.05,.06,x,3.5,-9.68,mat(0x101d2a))}
+for(let x=-12;x<=12;x+=6){const lamp=cyl(scene,.12,.16,.18,x,7.45,-1.2,yellow);const bulb=new THREE.PointLight(0xffc47d,18,10);bulb.position.set(x,7.1,-1.1);scene.add(bulb)}
+// Platform sign
+const sign=box(scene,3.8,1.0,.18,-5.5,6.1,-1.5,signMat);const signFace=new THREE.Mesh(new THREE.PlaneGeometry(3.5,.72),textTexture("PLATFORM 03"));signFace.position.set(-5.5,6.1,-1.39);scene.add(signFace);
+// Clock above platform
+cyl(scene,.72,.72,.16,5.2,6.15,-1.48,mat(0xe0d6c1),32);cyl(scene,.62,.62,.18,5.2,6.15,-1.36,mat(0x182b3b),32);
+for(let i=0;i<12;i++){const a=i*Math.PI/6;box(scene,.045,.13,.025,5.2+Math.sin(a)*.49,6.15+Math.cos(a)*.49,-1.245,yellow).rotation.z=-a}
+line(scene,[5.2,6.15,-1.21],[5.2,6.48,-1.21],.035,edgeMat);line(scene,[5.2,6.15,-1.2],[5.48,6.02,-1.2],.045,edgeMat);
+// Bench, kept to the far side of Ren
+for(let x of [-1.9,1.9]){box(scene,.16,1.05,.16,x,.55,3.6,steel);box(scene,.16,.12,.16,x,.12,3.6,steel)}
+box(scene,4,.18,.72,0,1.02,3.6,mat(0x4a3c32));box(scene,4,.75,.18,0,1.48,3.92,mat(0x4a3c32));
+// Ren: clean Roblox proportions, phone held to ear
+const ren=new THREE.Group();ren.position.set(.1,0,1.0);scene.add(ren);
+function limb(parent,x,y,z,w,h,d,material){const p=new THREE.Group();p.position.set(x,y,z);parent.add(p);box(p,w,h,d,0,-h/2,0,material);return p}
+const legL=limb(ren,-.22,1.05,0,.36,1.02,.38,pants),legR=limb(ren,.22,1.05,0,.36,1.02,.38,pants);
+box(legL,.4,.17,.52,0,-.96,.055,shoe);box(legR,.4,.17,.52,0,-.96,.055,shoe);
+box(ren,1.08,1.08,.52,0,1.65,0,shirt);
+const armL=limb(ren,-.7,2.13,0,.31,.98,.34,shirt),armR=limb(ren,.7,2.13,0,.31,.98,.34,shirt);
+const hand=box(armR,.25,.23,.27,0,-.83,.08,skin);
+const head=new THREE.Group();head.position.set(0,2.35,0);ren.add(head);
+box(head,.76,.72,.66,0,.36,0,skin);
+box(head,.81,.2,.71,0,.75,0,hair);box(head,.81,.48,.18,0,.48,-.275,hair);box(head,.76,.18,.16,0,.61,.34,hair);
+for(const x of [-.18,.18])box(head,.065,.075,.025,x,.38,.345,mat(0x151820));
+box(head,.18,.035,.025,0,.16,.35,mat(0x694238));
+const phone=box(armR,.17,.32,.07,0,-.28,.25,phoneMat);phone.rotation.z=-.12;
+const phoneScreen=box(armR,.12,.22,.012,0,-.28,.292,mat(0x25384b,.2));
+ren.rotation.y=-.08;
+// Moving train: several carriages in the far track, moving laterally across the frame
+const train=new THREE.Group();scene.add(train);
+const carColors=[mat(0x283b4c,.38,.35),mat(0x1d3041,.4,.3),mat(0x344657,.4,.3)];
+for(let n=0;n<3;n++){const x=n*7.4;box(train,7.1,2.7,2.1,x,1.55,-6.15,carColors[n]);box(train,7.12,.22,2.12,x,2.93,-6.15,steel);box(train,7.12,.18,2.12,x,.2,-6.15,dark);
+ for(let j=0;j<4;j++){box(train,1.0,1.1,.06,x-2.35+j*1.55,1.85,-5.06,mat(0x8a9ca8,.22,.25));box(train,1.06,.08,.08,x-2.35+j*1.55,2.43,-5.0,yellow)}
+ for(let j=0;j<2;j++){cyl(train,.42,.42,.22,x-2.1+j*4.2,.35,-5.05,steel,20)}
+}
+const headlamp=new THREE.Mesh(new THREE.BoxGeometry(.34,.34,.12),new THREE.MeshBasicMaterial({color:0xffd99b}));headlamp.position.set(11,1.75,-5.02);train.add(headlamp);
+const haze=new THREE.Mesh(new THREE.PlaneGeometry(30,8),new THREE.MeshBasicMaterial({color:0x9ab5c9,transparent:true,opacity:.0,depthWrite:false}));haze.position.set(0,2.4,-4.2);scene.add(haze);
 const state={t:0};
+const v=(x,y,z)=>new THREE.Vector3(x,y,z);
+function smooth(a,b,x){const t=THREE.MathUtils.clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)}
 function renderAt(t){
- const p=THREE.MathUtils.clamp(t/8,0,1);
- camera.position.set(.1+(.28*p),2.75+.08*Math.sin(p*Math.PI),10.2-.65*p);
- camera.lookAt(0,1.75,0);
- // Controlled, readable motion: a slow walk cycle with the phone arm held steady.
- const walk=Math.sin(t*2.5);
- const settle=Math.sin(t*1.25);
- ren.position.y=.025*Math.abs(walk)+.006*settle;
- legL.rotation.x=.22*walk;
- legR.rotation.x=-.22*walk;
- head.rotation.z=.012*settle;
- head.rotation.x=.008*Math.sin(t*1.1);
- armR.rotation.x=-.035;
- armR.rotation.z=-.48+.012*settle;
- armL.rotation.x=-.18*walk;
- armL.rotation.z=.04;
- ren.rotation.y=-.045+.008*settle;
+ const p=t/8;
+ // Three deliberately composed camera beats: establishing, push-in, then Ren's close portrait.
+ const wide=smooth(0,2.2,t),close=smooth(4.2,7.2,t);
+ const camPos=v(0,4.15,15).lerp(v(-.35,3.55,11.4),wide).lerp(v(.12,3.05,8.2),close);
+ const target=v(0,2.25,-1).lerp(v(.05,2.25,0),close);
+ camera.position.copy(camPos);camera.lookAt(target);
+ // Train enters behind him, passes, and its warm light briefly sweeps the platform.
+ train.position.x=THREE.MathUtils.lerp(19,-19,smooth(.7,7.4,t));
+ trainGlow.intensity=25*smooth(.5,2.0,t)*(1-smooth(5.7,7.8,t));
+ trainGlow.position.x=8-16*smooth(1.2,7.5,t);
+ warm.intensity=31+3*Math.sin(t*1.3);
+ // Ren remains planted, but acts naturally rather than vibrating: breath, slight weight shift, attentive head movement.
+ ren.position.y=.018*Math.sin(t*1.8);
+ ren.rotation.y=-.08+.025*Math.sin(t*.65);
+ head.rotation.y=-.04+.045*Math.sin(t*.8);
+ head.rotation.z=.012*Math.sin(t*1.15);
+ // phone stays at his ear; the free hand makes a small conversational gesture.
+ armR.rotation.x=-.05;armR.rotation.z=-.38;
+ armL.rotation.x=-.12+.12*Math.sin(t*1.4)*smooth(1.1,2.2,t)*(1-smooth(5.6,6.8,t));
+ armL.rotation.z=.08+.04*Math.sin(t*1.2);
+ // Brief glance toward the approaching train, then back to the call.
+ head.rotation.x=.025*smooth(2.3,3.2,t)-.025*smooth(3.5,4.2,t);
+ haze.material.opacity=.04+.06*smooth(1,6,t);
  renderer.render(scene,camera);
 }
 window.__timelines=window.__timelines||{};
 const tl=gsap.timeline({paused:true,onUpdate:()=>renderAt(state.t)});
 tl.to(state,{t:8,duration:8,ease:"none"},0);
-tl.fromTo("#title",{opacity:0,y:12},{opacity:.85,y:0,duration:1.1,ease:"power2.out"},.3);
-tl.fromTo("#status",{opacity:0},{opacity:.72,duration:.8},1.0);
 window.__timelines.main=tl;renderAt(0);
 </script>
 </div>
-</body>
-</html>
+</body></html>
