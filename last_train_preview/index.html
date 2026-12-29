@@ -59,47 +59,69 @@ line(scene,[5.2,6.15,-1.21],[5.2,6.48,-1.21],.035,edgeMat);line(scene,[5.2,6.15,
 // Bench, kept to the far side of Ren
 for(let x of [-1.9,1.9]){box(scene,.16,1.05,.16,x,.55,3.6,steel);box(scene,.16,.12,.16,x,.12,3.6,steel)}
 box(scene,4,.18,.72,0,1.02,3.6,mat(0x4a3c32));box(scene,4,.75,.18,0,1.48,3.92,mat(0x4a3c32));
-// Ren: articulated Roblox rig with clear block proportions and expressive face.
+// Ren: reference-led Roblox R6 rig. Office-newbie look: white shirt, black tie, dark trousers.
 const ren=new THREE.Group();ren.position.set(.1,0,1.0);scene.add(ren);
 const body=new THREE.Group();ren.add(body);
-box(body,1.08,1.12,.56,0,1.72,0,shirt);
-box(body,.72,.16,.575,0,2.25,0,mat(0x344b61));
-box(body,.22,.12,.58,0,1.18,.015,mat(0x182638));
-const neck=box(body,.28,.22,.28,0,2.34,0,skin);
+const shirtWhite=mat(0xe5e8eb,.82),shirtShade=mat(0xb8c1ca,.9),tieBlack=mat(0x111722,.48),trouserBlack=mat(0x171b23,.82),shoeBlack=mat(0x090d13,.38,.08),skinTone=mat(0xc99375,.8),hairBase=mat(0x10131b,.72),hairLit=mat(0x202431,.7),beltBlack=mat(0x090d13,.55),metal=mat(0xb8c0c8,.28,.72);
+box(body,1.08,1.12,.56,0,1.72,0,shirtWhite);
+// Shirt seams, placket and buttons
+box(body,.055,.92,.018,0,1.72,.292,shirtShade);
+for(let y=1.45;y<=2.05;y+=.2)cyl(body,.025,.025,.012,0,y,.312,metal,10);
+// Collar points and narrow black tie
+const collarL=box(body,.28,.18,.075,-.19,2.23,.31,shirtWhite);collarL.rotation.z=-.24;
+const collarR=box(body,.28,.18,.075,.19,2.23,.31,shirtWhite);collarR.rotation.z=.24;
+box(body,.16,.14,.08,0,2.20,.345,tieBlack);
+const tieShape=new THREE.Shape();tieShape.moveTo(-.075,.0);tieShape.lineTo(.075,.0);tieShape.lineTo(.105,-.55);tieShape.lineTo(0,-.70);tieShape.lineTo(-.105,-.55);tieShape.close();
+const tieMesh=new THREE.Mesh(new THREE.ShapeGeometry(tieShape),new THREE.MeshStandardMaterial({color:0x10141d,roughness:.55,side:THREE.DoubleSide}));
+tieMesh.position.set(0,2.12,.325);body.add(tieMesh);
+// Belt and buckle
+box(body,1.06,.12,.59,0,1.18,0,beltBlack);box(body,.19,.15,.035,0,1.18,.315,metal);
+// Neck and head, preserving Roblox block proportions
+box(body,.28,.22,.28,0,2.34,0,skinTone);
 const head=new THREE.Group();head.position.set(0,2.48,0);body.add(head);
-box(head,.82,.78,.7,0,.36,0,skin);
-box(head,.88,.22,.76,0,.76,0,hair);
-box(head,.88,.48,.19,0,.49,-.29,hair);
-box(head,.78,.18,.16,0,.64,.37,hair);
-box(head,.20,.12,.16,-.29,.53,.31,hair);
-for(const x of [-.45,.45])box(head,.12,.23,.13,x,.30,0,skin);
-const eyeWhite=mat(0xf2eee4),eyeDark=mat(0x171a20),brow=mat(0x30252a),mouthMat=mat(0x70463e);
+box(head,.82,.78,.7,0,.36,0,skinTone);
+// Layered messy black hair: crown cap, rear volume, side locks and separated fringe.
+box(head,.91,.23,.82,0,.77,-.015,hairBase);
+box(head,.88,.38,.20,0,.54,-.30,hairBase);
+box(head,.78,.24,.22,-.22,.66,.32,hairBase).rotation.z=-.22;
+box(head,.78,.23,.22,.20,.67,.32,hairLit).rotation.z=.18;
+const fringe1=box(head,.22,.43,.18,-.29,.48,.36,hairBase);fringe1.rotation.z=-.28;
+const fringe2=box(head,.19,.49,.18,-.09,.45,.39,hairLit);fringe2.rotation.z=-.10;
+const fringe3=box(head,.20,.42,.18,.13,.48,.38,hairBase);fringe3.rotation.z=.18;
+const fringe4=box(head,.17,.34,.18,.30,.53,.34,hairLit);fringe4.rotation.z=.32;
+box(head,.19,.35,.20,-.43,.37,.02,hairBase);
+box(head,.19,.31,.20,.43,.38,.015,hairBase);
+for(const x of [-.45,.45])box(head,.12,.23,.13,x,.30,0,skinTone);
+// Restrained expressive eyes and brows
+const eyeDark=mat(0x17151a),brow=mat(0x29232a),mouthMat=mat(0x754b43);
 const eyes=[],brows=[];
 for(const x of [-.19,.19]){
- box(head,.15,.105,.035,x,.39,.365,eyeWhite);
- const pupil=box(head,.055,.075,.025,x+.012,.385,.392,eyeDark);eyes.push(pupil);
+ const eye=box(head,.14,.075,.035,x,.39,.365,eyeDark);eyes.push(eye);
  const browPart=box(head,.19,.045,.04,x,.51,.365,brow);brows.push(browPart);
 }
-const mouth=box(head,.17,.025,.025,0,.16,.367,mouthMat);
-const leftShoulder=new THREE.Group();leftShoulder.position.set(-.64,2.13,.22);body.add(leftShoulder);
-box(leftShoulder,.32,.62,.36,0,-.31,0,shirt);
+const mouth=box(head,.14,.022,.025,0,.16,.367,mouthMat);
+// Articulated shirt sleeves and hands
+const leftShoulder=new THREE.Group();leftShoulder.position.set(-.64,2.13,.12);body.add(leftShoulder);
+box(leftShoulder,.32,.62,.36,0,-.31,0,shirtWhite);
 const leftElbow=new THREE.Group();leftElbow.position.set(0,-.61,0);leftShoulder.add(leftElbow);
-box(leftElbow,.29,.58,.34,0,-.29,0,shirt);
-box(leftElbow,.25,.20,.30,0,-.62,.025,skin);
-const rightShoulder=new THREE.Group();rightShoulder.position.set(.64,2.13,.42);body.add(rightShoulder);
-box(rightShoulder,.32,.62,.36,0,-.31,0,shirt);
+box(leftElbow,.29,.58,.34,0,-.29,0,shirtWhite);
+box(leftElbow,.25,.20,.30,0,-.62,.025,skinTone);
+const rightShoulder=new THREE.Group();rightShoulder.position.set(.64,2.13,.20);body.add(rightShoulder);
+box(rightShoulder,.32,.62,.36,0,-.31,0,shirtWhite);
 const rightElbow=new THREE.Group();rightElbow.position.set(0,-.60,0);rightShoulder.add(rightElbow);
-box(rightElbow,.29,.58,.34,0,-.29,0,shirt);
-const rightHand=box(rightElbow,.25,.22,.30,0,-.61,.04,skin);
+box(rightElbow,.29,.58,.34,0,-.29,0,shirtWhite);
+box(rightElbow,.25,.20,.30,0,-.61,.04,skinTone);
 const phone=box(rightElbow,.17,.32,.07,-.12,-.72,.23,phoneMat);phone.rotation.z=-.10;
 box(rightElbow,.12,.22,.012,-.12,-.72,.272,mat(0x25384b,.2));
+// Distinct R6 trouser legs, knees and polished dark shoes
 const legL=new THREE.Group(),legR=new THREE.Group();
 legL.position.set(-.25,1.18,0);legR.position.set(.25,1.18,0);body.add(legL,legR);
-for(const [leg,x] of [[legL,-.25],[legR,.25]]){
- box(leg,.38,.62,.40,0,-.31,0,pants);
+for(const leg of [legL,legR]){
+ box(leg,.38,.62,.40,0,-.31,0,trouserBlack);
  const knee=new THREE.Group();knee.position.set(0,-.61,0);leg.add(knee);leg.userData.knee=knee;
- box(knee,.36,.58,.38,0,-.29,0,pants);
- box(knee,.40,.18,.53,0,-.61,.07,shoe);
+ box(knee,.36,.58,.38,0,-.29,0,trouserBlack);
+ box(knee,.40,.18,.53,0,-.61,.07,shoeBlack);
+ box(knee,.405,.035,.535,0,-.535,.075,mat(0x252b34,.45));
 }
 ren.rotation.y=-.08;
 // Moving train: several carriages in the far track, moving laterally across the frame
