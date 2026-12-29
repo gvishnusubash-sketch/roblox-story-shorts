@@ -500,15 +500,23 @@ def _iter_fcurves(action):
 
 
 def finalise_interpolation() -> None:
-    """Linear motion, constant visibility/scale, constant face swaps."""
+    """Smooth, overshoot-safe character/camera motion; stepped visibility and face swaps."""
     for action in bpy.data.actions:
         for fcurve in _iter_fcurves(action):
-            constant = (
+            stepped = (
                 "hide_render" in fcurve.data_path
                 or "hide_viewport" in fcurve.data_path
                 or fcurve.data_path == "scale"
-                or fcurve.data_path == "rotation_euler"
             )
-            interpolation = "CONSTANT" if constant else "LINEAR"
+            if stepped:
+                for point in fcurve.keyframe_points:
+                    point.interpolation = "CONSTANT"
+                continue
+
+            # Every-frame pose keys should not become one-frame held poses.
+            # Auto-clamped Bezier handles keep the motion fluid without limb
+            # or camera overshoot at the ends of a movement.
             for point in fcurve.keyframe_points:
-                point.interpolation = interpolation
+                point.interpolation = "BEZIER"
+                point.handle_left_type = "AUTO_CLAMPED"
+                point.handle_right_type = "AUTO_CLAMPED"
