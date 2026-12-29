@@ -1,4 +1,5 @@
 name: Generate Roblox Story Short
+# Trigger a safe first preview run; upload remains disabled by default.
 
 on:
   # One-time first-run trigger: this workflow runs when its own configuration is updated.
