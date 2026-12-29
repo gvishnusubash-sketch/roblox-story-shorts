@@ -212,9 +212,12 @@ def _pose(action: Optional[str], time: float, start: float, duration: float) -> 
     return {key: tuple(value) for key, value in pose.items()}, root_z
 
 
-def _active_action(scene: Dict, time: float) -> Optional[Dict]:
+def _active_action(scene: Dict, character_id: str, time: float) -> Optional[Dict]:
+    """Return the latest active action for this character only."""
     active = None
     for action in scene.get("actions", []):
+        if action.get("character") != character_id:
+            continue
         start = float(action.get("start", 0.0))
         duration = float(action.get("duration", 0.0))
         if start <= time <= start + duration:
@@ -292,6 +295,7 @@ def animate_character_scene(
     if frames[-1] != scene_end_frame:
         frames.append(scene_end_frame)
 
+    character_id = rig["id"]
     root = rig["root"]
     root.rotation_euler = (0.0, 0.0, 0.0)
     root.keyframe_insert(data_path="rotation_euler", frame=scene_start_frame)
@@ -301,8 +305,8 @@ def animate_character_scene(
 
     for frame in frames:
         time = max(0.0, (frame - scene_start_frame) / float(fps))
-        action = _active_action(scene, time)
-        if action is not None and action.get("character") == rig["id"]:
+        action = _active_action(scene, character_id, time)
+        if action is not None:
             pose, root_z = _pose(
                 action.get("action"),
                 time,
