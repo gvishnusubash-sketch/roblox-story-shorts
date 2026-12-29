@@ -71,7 +71,7 @@ for(let y=1.45;y<=2.05;y+=.2)cyl(body,.025,.025,.012,0,y,.312,metal,10);
 const collarL=box(body,.28,.18,.075,-.19,2.23,.31,shirtWhite);collarL.rotation.z=-.24;
 const collarR=box(body,.28,.18,.075,.19,2.23,.31,shirtWhite);collarR.rotation.z=.24;
 box(body,.16,.14,.08,0,2.20,.345,tieBlack);
-const tieShape=new THREE.Shape();tieShape.moveTo(-.075,.0);tieShape.lineTo(.075,.0);tieShape.lineTo(.105,-.55);tieShape.lineTo(0,-.70);tieShape.lineTo(-.105,-.55);tieShape.close();
+const tieShape=new THREE.Shape();tieShape.moveTo(-.075,.0);tieShape.lineTo(.075,.0);tieShape.lineTo(.105,-.55);tieShape.lineTo(0,-.70);tieShape.lineTo(-.105,-.55);tieShape.lineTo(-.075,0);
 const tieMesh=new THREE.Mesh(new THREE.ShapeGeometry(tieShape),new THREE.MeshStandardMaterial({color:0x10141d,roughness:.55,side:THREE.DoubleSide}));
 tieMesh.position.set(0,2.12,.325);body.add(tieMesh);
 // Belt and buckle
