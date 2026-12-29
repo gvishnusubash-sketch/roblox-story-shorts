@@ -2,6 +2,11 @@ name: LAST TRAIN WITH CROWN — 8s visual blockout
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'last_train_preview/**'
+      - '.github/workflows/last-train-preview.yml'
 
 permissions:
   contents: read
@@ -37,7 +42,7 @@ jobs:
           for t in 0.5 2 4 6 7.5; do
             ffmpeg -y -v error -ss "$t" -i last_train_preview.mp4 -frames:v 1 -vf scale=216:384 "frames/$t.jpg"
           done
-          ffmpeg -y -v error -i frames/0.5.jpg -i frames/2.jpg -i frames/4.jpg -i frames/6.jpg -i frames/7.5.jpg -filter_complex "[0:v][1:v][2:v]hstack=inputs=3[top];[3:v][4:v]hstack=inputs=2[bottom];[top][bottom]vstack=inputs=1" contact_sheet.jpg
+          ffmpeg -y -v error -i frames/0.5.jpg -i frames/2.jpg -i frames/4.jpg -i frames/6.jpg -i frames/7.5.jpg -filter_complex "[0:v][1:v][2:v][3:v][4:v]hstack=inputs=5" contact_sheet.jpg
 
       - name: Upload preview
         uses: actions/upload-artifact@v4
